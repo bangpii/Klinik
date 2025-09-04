@@ -1,0 +1,647 @@
+:root {
+  --primary: #2c7be5;
+  --black: #121212;
+  --white: #f5f9ff;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f9ff;
+  color: var(--white);
+  font-weight: 400;
+  font-size: 1.2rem;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+/* Tambahkan di bagian atas CSS */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+header {
+  width: 1200px;
+  max-width: 80%;
+  margin: auto;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  position: relative; /* Tambahkan ini */
+  z-index: 99999;
+  background-color: #f5f9ff; /* Tambahkan background */
+  padding: 0 20px; /* Tambahkan padding */
+}
+
+header nav {
+  display: flex;
+  gap: 2rem;
+  position: relative; /* Tambahkan ini */
+}
+
+header nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--black);
+  letter-spacing: 0.1rem;
+  font-weight: 900;
+  position: relative;
+  cursor: pointer;
+  padding: 8px 0; /* Tambahkan padding */
+  transition: all 0.3s ease; /* Tambahkan transition */
+  font-size: 1.5rem;
+  
+}
+
+/* Slider */
+.slider {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--primary);
+}
+
+.slider .list .item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.bg-image {
+  width: 90%;
+  height: 70%;
+  object-fit: cover;
+  margin-top: -4rem;
+  margin-left: 7rem;
+  transition: transform 0.5s ease-in-out;
+}
+
+.detail {
+  margin-top: 6rem;
+  margin-left: -75.5rem;
+  z-index: 9999;
+}
+
+.detail .title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  font-family: "Poetsen One", sans-serif;
+  letter-spacing: 0.3rem;
+  filter: drop-shadow(0px 0px 7px var(--primary));
+}
+
+.detail .title span {
+  color: var(--primary);
+  filter: drop-shadow(0px 0px 7px var(--black));
+}
+
+.detail .name {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  margin-left: 1px;
+  font-weight: 100;
+  font-family: "Poetsen One", sans-serif;
+}
+
+.detail .penjelasan {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 100;
+  font-family: "Poppins", sans-serif;
+  text-align: justify;
+  max-width: 45%; /* Membatasi lebar tulisan hanya setengah dari container */
+  color: #ffffff9c;
+}
+
+.detail .btn {
+  margin-top: 2rem;
+}
+
+.detail .btn a {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  background-color: var(--primary);
+  color: var(--white);
+  filter: drop-shadow(0px 0px 7px var(--primary));
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out;
+  font-family: "Poetsen One", sans-serif;
+}
+
+.detail .btn a:hover {
+  background-color: var(--primary);
+  color: var(--white);
+  box-shadow: 0 0 5px var(--primary), 0 0 25px var(--primary),
+    0 0 50px var(--primary), 0 0 100px var(--primary), 0 0 200px var(--primary);
+  transform: translateY(-3px);
+}
+
+.nobg-img {
+  margin-top: -29.3rem;
+  margin-left: -5rem;
+  position: fixed;
+  filter: drop-shadow(0px 0px 15px var(--primary));
+}
+
+/*thumbnail */
+
+.thumbnail {
+  position: absolute;
+  bottom: 80px;
+  right: 88px; /* Ganti dari left ke right */
+  left: auto; /* Pastikan left tidak aktif */
+  width: max-content;
+  z-index: 999999;
+  display: flex;
+  gap: 20px;
+  flex-direction: row-reverse; /* Reverse urutan item */
+  filter: drop-shadow(0px 0px 10px var(--white));
+  animation: floating 6s infinite ease-in-out;
+}
+
+.thumbnail .item {
+  width: 135px;
+  height: 180px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease; /* Tambahkan transition di sini */
+}
+
+.thumbnail .item:hover {
+  filter: drop-shadow(0px 0px 20px var(--primary));
+  transform: translateY(-10px) translateX(-5px); /* Gerak ke atas 10px dan kiri 5px */
+  z-index: 9999999; /* Pastikan di atas item lain saat hover */
+}
+
+.thumbnail .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center; /* Fokus ke bagian kiri gambar */
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+.thumbnail .item .detail {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  right: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.5); /* Background semi transparan */
+  padding: 8px;
+}
+
+/* Jika perlu menyesuaikan posisi gambar tertentu */
+.thumbnail .item:nth-child(1) img {
+  object-position: 70% center; /* Sesuaikan untuk dokter pertama */
+}
+
+.thumbnail .item:nth-child(2) img {
+  object-position: 80% center; /* Sesuaikan untuk dokter kedua */
+}
+
+.thumbnail .item:nth-child(3) img {
+  object-position: 80% center; /* Sesuaikan untuk dokter ketiga */
+}
+
+.thumbnail .item:nth-child(4) img {
+  object-position: 80% center; /* Sesuaikan untuk dokter keempat */
+}
+
+.thumbnail .item .detail .name {
+  font-weight: 900;
+  font-size: 1rem;
+  text-align: right;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 1px #121212;
+}
+
+.thumbnail .item .detail blockquote {
+  font-size: 0.7rem;
+  font-weight: 100;
+  text-align: right;
+  text-shadow: 1px 1px 1px #121212;
+}
+
+.arrows {
+  position: absolute;
+  top: 80%;
+  right: 38%;
+  width: 300px;
+  max-width: 30%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  z-index: 9999;
+}
+
+.arrows button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 1px 1px 1px #000;
+  font-family: monospace;
+  color: var(--primary);
+  cursor: pointer;
+  z-index: 9999;
+  transition: 0.1s;
+}
+
+.arrows button:hover {
+  background-color: var(--primary);
+  color: #f5f9ff;
+}
+
+/* Animasi untuk item pertama */
+.slider .list .item:nth-child(1) .title,
+.slider .list .item:nth-child(1) .name,
+.slider .list .item:nth-child(1) .penjelasan,
+.slider .list .item:nth-child(1) .btn,
+.slider .list .item:nth-child(1) .nobg-img {
+  opacity: 0;
+  filter: blur(5px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Timing animasi yang berbeda untuk setiap elemen */
+.slider .list .item:nth-child(1) .title {
+  animation-delay: 0.3s;
+}
+
+.slider .list .item:nth-child(1) .name {
+  animation-delay: 0.5s;
+}
+
+.slider .list .item:nth-child(1) .penjelasan {
+  animation-delay: 0.7s;
+}
+
+.slider .list .item:nth-child(1) .btn {
+  animation-delay: 0.9s;
+}
+
+.slider .list .item:nth-child(1) .nobg-img {
+  animation-delay: 0.4s;
+}
+
+/* 2 */
+/* Animasi untuk item pertama */
+.slider .list .item:nth-child(2) .title,
+.slider .list .item:nth-child(2) .name,
+.slider .list .item:nth-child(2) .penjelasan,
+.slider .list .item:nth-child(2) .btn,
+.slider .list .item:nth-child(2) .nobg-img {
+  opacity: 0;
+  filter: blur(5px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Timing animasi yang berbeda untuk setiap elemen */
+.slider .list .item:nth-child(2) .title {
+  animation-delay: 0.3s;
+}
+
+.slider .list .item:nth-child(2) .name {
+  animation-delay: 0.5s;
+}
+
+.slider .list .item:nth-child(2) .penjelasan {
+  animation-delay: 0.7s;
+}
+
+.slider .list .item:nth-child(2) .btn {
+  animation-delay: 0.9s;
+}
+
+.slider .list .item:nth-child(2) .nobg-img {
+  animation-delay: 0.4s;
+}
+/* 3 */
+
+/* Animasi untuk item pertama */
+.slider .list .item:nth-child(3) .title,
+.slider .list .item:nth-child(3) .name,
+.slider .list .item:nth-child(3) .penjelasan,
+.slider .list .item:nth-child(3) .btn,
+.slider .list .item:nth-child(3) .nobg-img {
+  opacity: 0;
+  filter: blur(5px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Timing animasi yang berbeda untuk setiap elemen */
+.slider .list .item:nth-child(3) .title {
+  animation-delay: 0.3s;
+}
+
+.slider .list .item:nth-child(3) .name {
+  animation-delay: 0.5s;
+}
+
+.slider .list .item:nth-child(3) .penjelasan {
+  animation-delay: 0.7s;
+}
+
+.slider .list .item:nth-child(3) .btn {
+  animation-delay: 0.9s;
+}
+
+.slider .list .item:nth-child(3) .nobg-img {
+  animation-delay: 0.4s;
+}
+
+/* 4 */
+/* Animasi untuk item pertama */
+.slider .list .item:nth-child(4) .title,
+.slider .list .item:nth-child(4) .name,
+.slider .list .item:nth-child(4) .penjelasan,
+.slider .list .item:nth-child(4) .btn,
+.slider .list .item:nth-child(4) .nobg-img {
+  opacity: 0;
+  filter: blur(5px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Timing animasi yang berbeda untuk setiap elemen */
+.slider .list .item:nth-child(4) .title {
+  animation-delay: 0.3s;
+}
+
+.slider .list .item:nth-child(4) .name {
+  animation-delay: 0.5s;
+}
+
+.slider .list .item:nth-child(4) .penjelasan {
+  animation-delay: 0.7s;
+}
+
+.slider .list .item:nth-child(4) .btn {
+  animation-delay: 0.9s;
+}
+
+.slider .list .item:nth-child(4) .nobg-img {
+  animation-delay: 0.4s;
+}
+
+/* Keyframes untuk animasi */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Animasi untuk background image */
+.slider .list .item:nth-child(1) .bg-image,
+.slider .list .item:nth-child(2) .bg-image,
+.slider .list .item:nth-child(3) .bg-image,
+.slider .list .item:nth-child(4) .bg-image {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: zoomFadeIn 1.5s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes zoomFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.thumbnail .item.active {
+  transform: scale(1.05);
+  filter: drop-shadow(0px 0px 20px var(--primary));
+}
+
+.slider .list .item {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.thumbnail .item {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.thumbnail .item.active {
+  transform: scale(1.05);
+  filter: drop-shadow(0px 0px 20px var(--primary));
+}
+
+.content-box {
+  background: rgba(0, 0, 0, 0.6); /* transparan elegan */
+  padding: 2rem;
+  margin-top: -680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px); /* efek blur untuk lebih mewah */
+  transition: all 0.4s ease-in-out;
+  z-index: 999;
+  position: fixed;
+}
+
+/* Pastikan modal-content defaultnya tersembunyi */
+
+/* Modal awal (disembunyikan) */
+.consultation-modal {
+  display: none;
+  position: fixed;
+  top: 3.8rem;
+  left: 0;
+  width: 100%; /* Mulai dari 100% */
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+
+  /* Efek pudar kanan */
+  mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
+
+/* Saat modal muncul */
+.consultation-modal.show {
+  display: flex;
+  animation: shrinkWidth 0.5s ease forwards;
+}
+
+
+/* Animasi width dari 100% ke 53.5% */
+@keyframes shrinkWidth {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 59.5%;
+  }
+}
+
+
+/* Modal Box */
+.modal-content {
+  background-color: rgba(44, 123, 229, 0.95);
+  padding: 1rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 360px; /* Lebih kecil dari sebelumnya */
+  position: relative;
+  margin-top: -3rem;
+  margin-left: -11.5rem;
+  border: 2px solid var(--black);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  animation: modalFadeIn 0.4s ease-out;
+  z-index: 100000;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: floating 6s infinite ease-in-out;
+}
+
+
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-content h2 {
+  color: var(--white);
+  font-family: "Poetsen One", sans-serif;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  text-shadow: 1px 1px 3px var(--black);
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close-modal:hover {
+  color: var(--black);
+  transform: scale(1.2);
+}
+
+.form-group {
+  margin-bottom: 0.8rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.35rem;
+  border: 2px solid var(--black);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--black);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  background-color: var(--white);
+  filter: drop-shadow(0px 0px 7px var(--black));
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--black);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  background-color: var(--white);
+  filter: drop-shadow(0px 0px 7px var(--black));
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-family: "Poetsen One", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.8rem;
+}
+
+.submit-btn:hover {
+  background-color: var(--black);
+  color: var(--white);
+  box-shadow: 0 0 5px var(--black), 0 0 25px var(--black), 0 0 50px var(--black),
+    0 0 100px var(--black), 0 0 200px var(--black);
+  transform: translateY(-3px);
+}
+
+body.modal-open {
+  overflow: hidden !important;
+}

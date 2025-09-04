@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman Login</title>
+
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/login.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <span class="bg-animate"></span>
+      <span class="bg-animate2"></span>
+
+      <div class="form-box login">
+        <h2 class="animation" style="--i: 0">Login</h2>
+        <form id="loginForm">
+          <div class="input-box animation" style="--i: 1">
+            <input type="text" name="username" placeholder=" " />
+            <label>Username</label>
+          </div>
+          <div class="input-box animation">
+            <input
+              type="password"
+              name="password"
+              id="registerPassword"
+              placeholder=" "
+            />
+            <label>Password</label>
+            <i
+              data-feather="eye"
+              class="toggle-password"
+              onclick="togglePassword(this)"
+            ></i>
+          </div>
+          <button type="submit" class="btn animation" style="--i: 3">
+            Login
+          </button>
+          <div class="logreg-link animation" style="--i: 4">
+            <p>
+              Belum mempunyai account?
+              <a href="#" class="register-link">Sign-Up</a>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="info-text login">
+        <h2 class="animation" style="--i: 0">Welcome Back!</h2>
+        <p class="animation" style="--i: 1">
+          Senang melihat Anda kembali. Semoga selalu sehat!
+        </p>
+      </div>
+
+      <div class="form-box register">
+        <h2 style="margin-top: 1rem" class="animation">Sign Up</h2>
+        <form id="registerForm">
+          <div class="input-box animation">
+            <input type="text" name="username" placeholder=" " />
+            <label>Username</label>
+          </div>
+          <div class="input-box animation">
+            <input type="email" name="email" placeholder=" " />
+            <label>Email</label>
+          </div>
+          <div class="input-box animation">
+            <input
+              type="password"
+              name="password"
+              id="password"
+              placeholder=" "
+            />
+            <label>Password</label>
+            <i
+              data-feather="eye"
+              class="toggle-password"
+              onclick="togglePassword()"
+            ></i>
+          </div>
+          <button type="submit" class="btn animation">Sign Up</button>
+          <div class="logreg-link animation">
+            <p>
+              Sudah mempunyai account? <a href="#" class="login-link">Login</a>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="info-text register">
+        <h2 class="animation">Welcome Back!</h2>
+        <p class="animation">
+          Senang melihat Anda kembali. Semoga selalu sehat!
+        </p>
+      </div>
+    </div>
+
+    <!-- Feather Icons -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        feather.replace();
+      });
+    </script>
+
+    <script src="/js/login.js"></script>
+  </body>
+</html>

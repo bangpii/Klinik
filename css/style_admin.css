@@ -1,0 +1,699 @@
+:root {
+  --primary: #2c7be5;
+  --black: #121212;
+  --white: #f5f9ff;
+  --bg: #121212;
+  --navbar-bg: black;
+  --text-color: white;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes white-to-klinik {
+  0% {
+    filter: drop-shadow(0 0 5px white);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px #2c7be5);
+  }
+  100% {
+    filter: drop-shadow(0 0 5px white);
+  }
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+/* Styling Umum */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+/* Navbar Samping Kiri */
+.navbar-under {
+  width: 250px;
+  height: 100vh;
+  background-color: var(--navbar-bg);
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+  box-shadow: 0 0 10px var(--primary);
+  transition: 0.3s;
+  z-index: 9999;
+}
+
+.navbar-logo {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+.navbar-logo img {
+  width: 100px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.navbar-kebawah {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.navbar-kebawah a {
+  color: var(--text-color);
+  font-size: 18px;
+  padding: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar-kebawah a:hover {
+  background-color: var(--primary);
+  color: black;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* Navbar Horizontal (Atas) */
+.navbar-horizontal {
+  width: calc(100% - 250px);
+  height: 60px;
+  background-color: var(--navbar-bg);
+  position: fixed;
+  top: 0;
+  left: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 0 10px var(--primary);
+  z-index: 1000;
+}
+
+.navbar-title a {
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  filter: drop-shadow(0px 0px 20px var(--primary));
+}
+
+.navbar-title span {
+  color: var(--primary);
+}
+
+.navbar-right a {
+  color: var(--text-color);
+  font-size: 24px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar-right a:hover {
+  color: var(--primary);
+}
+
+ /* Dashboard Styling */
+ 
+        /* Judul Dashboard (Kanan Atas) */
+        .title-dashboard {
+          position: absolute;
+          top: 77px;
+          right: 930px;
+          font-size: 14px;
+          color: var(--primary);
+          font-weight: 500;
+          background: rgba(255, 255, 255, 0.1);
+          padding: 5px 10px;
+          border-radius: 5px;
+          z-index: 99999;
+      }
+
+      .title-dashboard a {
+           color: var(--primary);
+      }
+
+      .welcome {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+      }
+
+  
+      .welcome img {
+          width: 150px;
+          height: auto;
+          object-fit: contain;
+      }
+
+
+      .welcome .huruf-w {
+          position: absolute;
+          top: 13rem;
+          left: 23rem;
+          width: 20%;
+          filter: drop-shadow(0px 0px 20px var(--primary));
+          animation: floating 6s infinite ease-in-out;
+      }
+
+      .welcome .huruf-e {
+        position: absolute;
+        top: 19rem;
+        left: 35.6rem;
+        animation: floating 6.1s infinite ease-in-out;
+      }
+
+      .welcome .huruf-l {
+        position: absolute;
+        top: 19rem;
+        left: 41.6rem;
+        filter: drop-shadow(0px 0px 20px var(--primary));
+      animation: floating 6.2s infinite ease-in-out;
+      }
+
+      .welcome .huruf-c {
+        position: absolute;
+        top: 19rem;
+        left: 47.6rem;
+        animation: floating 6.3s infinite ease-in-out;
+        
+      }
+
+      .welcome .huruf-o {
+        position: absolute;
+        top: 19rem;
+        left: 54rem;
+        filter: drop-shadow(0px 0px 20px var(--primary));
+        animation: floating 6.4s infinite ease-in-out;
+        
+      }
+
+      .welcome .huruf-m {
+        position: absolute;
+        top: 19rem;
+        left: 61.6rem;
+        animation: floating 6.5s infinite ease-in-out;
+        z-index: 9999;
+      }
+
+      .welcome .huruf-ee {
+        position: absolute;
+        top: 19rem;
+        left: 68.6rem;
+         filter: drop-shadow(0px 0px 20px var(--primary));
+         animation: floating 6.6s infinite ease-in-out;
+      }
+
+.jmlh {
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
+  margin-top: 33.5rem;
+  margin-left: 28rem;
+  flex-wrap: wrap;
+  z-index: 99999;
+  animation: floating 6s infinite ease-in-out;
+  filter: drop-shadow(0px 0px 5px var(--primary));
+}
+
+.jmlh > div {
+  background-color: #1e1e1e;
+  border: 2px solid var(--primary);
+  border-radius: 1rem;
+  padding: 1rem 1rem;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(182, 137, 91, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jmlh > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(182, 137, 91, 0.7);
+}
+
+.jmlh i {
+  color: #FFF;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.jmlh p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+/* Tambahkan ini untuk mengatur warna teks di dalam <a> */
+.jmlh a {
+  color: white; /* Atur warna teks menjadi putih */
+  text-decoration: none; /* Menghilangkan garis bawah */
+}
+
+.jmlh a:hover {
+  color: var(--primary); /* Atur warna saat hover jika diinginkan */
+}
+
+.hallo {
+  position: absolute;
+  left: 53.8rem;
+  top: 16rem;
+  white-space: nowrap;
+  font-size: 1.2rem;
+  filter: drop-shadow(0px 0px 1.6px var(--primary));
+  animation: floating 6.5s infinite ease-in-out;
+}
+
+.hallo span {
+  color: #2196f3;
+  padding-right: 4px;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+} 
+
+
+
+/* Styling untuk Data Pelanggan */
+.data_pelanggan,
+.data_dokter,
+.data_resepsionis, .data_konsultasi, .data_jadwal_dokter, .rekam_medis {
+  background-color: var(--bg);
+  height: 70rem;
+  width: 100%;
+  padding: 20px;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  margin-top: 20px;
+}
+
+/* Judul Data Pelanggan */
+.title-data,
+.title-data_r, .title-dashboard, .title-data_jadwal {
+  position: absolute;
+  top: 77px;
+  right: 990px;
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 99999;
+}
+
+.title-data_r {
+  right: 950px;
+}
+
+.title-data_jadwal {
+  right: 960px;
+}
+
+.title-dashboard {
+  right: 920px;
+}
+
+
+.title-data_r a,
+.title-data a, .title-dashboard a, .title-data_jadwal a {
+  text-decoration: none !important;
+  color: var(--primary);
+}
+
+.title-data a {
+  color: var(--primary);
+}
+
+.total,
+.tambahadmin,
+.tambahresepsionis, .tambahkonsultasi {
+  margin-left: 17rem;
+  font-family: "Poppins", sans-serif;
+  color: var(--white);
+  margin-top: 110px;
+}
+
+/* Styling untuk Tabel */
+table {
+  width: 75%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  margin-left: 16.9rem;
+}
+
+/* Membuat sudut membulat hanya pada th di baris pertama */
+thead th:first-child {
+  border-top-left-radius: 4px;
+}
+thead th:last-child {
+  border-top-right-radius: 4px;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+th {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 500;
+  font-size: 0.8rem;
+  font-family: "Poppins", sans-serif;
+}
+
+td {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Hover Effect untuk Baris Tabel */
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Styling untuk Tautan Aksi */
+.action a {
+  color: var(--primary);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.action a:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Styling untuk Form Pencarian */
+.search-form {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  max-width: 400px; /* Lebar maksimum form */
+  top: 9.5rem;
+  left: 66.2rem;
+  z-index: 1;
+}
+
+.search-form input[type="text"] {
+  flex: 1; /* Membuat input mengisi ruang yang tersedia */
+  padding: 8px 12px; /* Padding dalam input */
+  border-radius: 5px; /* Sudut melengkung */
+  border: 1px solid var(--bg); /* Border dengan warna utama */
+  font-size: 14px; /* Ukuran font */
+  outline: none; /* Menghilangkan outline default */
+  transition: border-color 0.3s, box-shadow 0.3s; /* Transisi untuk efek hover */
+  box-shadow: 0 0 5px rgba(182, 137, 91, 0.5); /* Efek bayangan saat fokus */
+}
+
+.search-form input[type="text"]:focus {
+  border-color: #666; /* Warna border saat fokus */
+  box-shadow: 0 0 5px rgba(182, 137, 91, 0.5); /* Efek bayangan saat fokus */
+}
+
+.search-form .search {
+  color: #fff; /* Warna ikon pencarian */
+  margin-right: 10px; /* Jarak antara ikon dan input */
+  font-size: 18px; /* Ukuran ikon */
+  margin-left: -10px;
+}
+
+.search-form .search:hover {
+  color: var(--primary);
+}
+
+.tambahuser,
+.tambahadmin,
+.tambahresepsionis, .tambahkonsultasi {
+  position: absolute;
+  margin-left: 17rem;
+  margin-top: 1rem;
+  outline: none;
+  color: #fff;
+  border: none;
+}
+
+.tambahuser a,
+.tambahadmin a,
+.tambahresepsionis a, .tambahkonsultasi a {
+  color: white;
+  text-decoration: none !important;
+  display: flex; /* Jadikan flex agar gap bisa berfungsi */
+  align-items: center; /* Pusatkan vertikal ikon dan teks */
+  gap: 8px; /* Atur jarak antara ikon dan teks */
+}
+
+/* Modal Styles for Konsultasi */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: #fefefe;
+  border: 3px solid #121212;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 500px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Compact form styling for konsultasi */
+#addKonsultasiForm,
+#editKonsultasiForm {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #121212;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  background-color: #2196f3;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Make the modal scrollable if content is too long */
+.modal-scrollable {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95%;
+    margin: 10% auto;
+    padding: 15px;
+  }
+  
+  #addKonsultasiForm,
+  #editKonsultasiForm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.close {
+  color: #121212;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: black;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #121212;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #121212;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  background-color: #2196f3;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #45a049;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 5px 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.edit-btn {
+  background: transparent;
+  color: #2196f3;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  color: white;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #2196f3;
+}
+
+section {
+  display: none;
+}
+
+#dashboard {
+  display: block;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.edit-btn, .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.edit-btn {
+  color: #2196f3;
+}
+
+.edit-btn:hover {
+  color: #FFF;
+}
+
+.delete-btn {
+
+  color: #2196f3;
+}
+
+.delete-btn:hover {
+  color:white
+}
+
+.edit-btn i, .delete-btn i {
+  width: 14px;
+  height: 14px;
+}
+

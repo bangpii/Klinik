@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin</title>
+
+    <link rel="icon" href="../img/logo_admin.png">
+    
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/style_admin.css" />
+    <script src="../js/script_admin.js"></script>
+  </head>
+  <body>
+    <!-- Navbar Horizontal (Atas) -->
+    <nav class="navbar-horizontal">
+      <div class="navbar-title">
+        <a href="#">Klinik <span>Mariana</span></a>
+      </div>
+      <div class="navbar-right">
+        <a href="#" id="admin" class="admin-icon"
+          ><i data-feather="user-check"></i
+        ></a>
+      </div>
+    </nav>
+
+    <!-- Navbar Samping Kiri -->
+    <nav class="navbar-under">
+      <div class="navbar-logo">
+        <a href="#"><img src="../img/logo_admin.png" alt="Logo Admin" /></a>
+      </div>
+
+      <div class="navbar-kebawah">
+        <a href="#" data-section="dashboard">Dashboard</a>
+        <a href="#" data-section="data_pasien">Data Pasien</a>
+        <a href="#" data-section="data_dokter">Data Dokter</a>
+        <a href="#" data-section="data_resepsionis">Data Resepsionis</a>
+        <a href="#" data-section="data_konsultasi">Data Konsultasi</a>
+        <a href="#" data-section="data_jadwal_dokter">Jadwal Dokter</a>
+        <a href="#" data-section="log-out">Logout</a>
+      </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard">
+      <div class="title-dashboard">
+        <a href="#">Dashboard / Beranda</a>
+      </div>
+
+      <div class="hallo" style="left: 58rem;">
+        <h3>Selamat <span  id="typewriter">Datang Admin!</span></h3>
+      </div>
+
+      <div class="welcome">
+        <img src="../img/w.jpg" alt="W" class="huruf-w" />
+        <img src="../img/e-removebg-preview.png" alt="E" class="huruf-e" />
+        <img src="../img/L.jpg" alt="L" class="huruf-l" />
+        <img src="../img/C.jpg" alt="C" class="huruf-c" />
+        <img src="../img/O.jpg" alt="O" class="huruf-o" />
+        <img src="../img/M.jpg" alt="M" class="huruf-m" />
+        <img src="../img/e-removebg-preview.png" alt="E" class="huruf-ee" />
+      </div>
+
+      <div class="jmlh">
+        <div class="Jumlah-pasien" style="color: #fff">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Pasien</p>
+        </div>
+
+        <div class="jumlah-dokter">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Dokter</p>
+        </div>
+
+        <div class="jumlah-konsultasi">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Konsultasi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Pasien -->
+    <section class="data_pelanggan" id="data_pasien">
+      <div class="title-data">
+        <a href="#">Data Pasien</a>
+      </div>
+
+      <form class="search-form">
+        <i data-feather="search" class="search"></i>
+        <input type="text" id="searchInput" placeholder="Cari data pasien..." />
+      </form>
+
+      <h3 class="total">Data Pelanggan</h3>
+
+      <div class="clipboard-cart">
+        <div class="content">
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Tanggal Daftar</th>
+                <th>Opsi</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tambahuser">
+        <a href="#"><i data-feather="user-plus"></i>Tambah User</a>
+      </div>
+    </section>
+
+    <!-- Modal for Add User -->
+    <div class="modal" id="addUserModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Tambah User Baru</h2>
+        <form id="addUserForm">
+          <div class="form-group">
+            <label for="newUsername">Username:</label>
+            <input type="text" id="newUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="newEmail">Email:</label>
+            <input type="email" id="newEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">Password:</label>
+            <input type="password" id="newPassword" required />
+          </div>
+          <button type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal for Edit User -->
+    <div class="modal" id="editUserModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit User</h2>
+        <form id="editUserForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="editUsername">Username:</label>
+            <input
+              type="text"
+              id="editUsername"
+              placeholder="Username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editEmail">Email:</label>
+            <input type="email" id="editEmail" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <label for="editPassword"
+              >Password (kosongkan jika tidak diubah):</label
+            >
+            <input type="password" id="editPassword" placeholder="Password" />
+          </div>
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Data Dokter -->
+    <section class="data_dokter" id="data_dokter">
+      <div class="title-data">
+        <a href="#">Data Dokter</a>
+      </div>
+
+      <form class="search-form">
+        <i data-feather="search" class="search"></i>
+        <input
+          type="text"
+          id="searchDoctorInput"
+          placeholder="Cari data dokter..."
+        />
+      </form>
+
+      <h3 class="total">Data Dokter</h3>
+
+      <div class="clipboard-cart">
+        <div class="content">
+          <table id="doctorTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Tanggal Daftar</th>
+                <th>Opsi</th>
+              </tr>
+            </thead>
+            <tbody id="doctorsTableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tambahadmin">
+        <a href="#" id="addDoctorBtn"
+          ><i data-feather="user-plus"></i>Tambah Dokter</a
+        >
+      </div>
+    </section>
+
+    <!-- Modal for Add Doctor -->
+    <div class="modal" id="addDoctorModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Tambah Dokter Baru</h2>
+        <form id="addDoctorForm">
+          <div class="form-group">
+            <label for="newDoctorUsername">Username:</label>
+            <input type="text" id="newDoctorUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="newDoctorEmail">Email:</label>
+            <input type="email" id="newDoctorEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="newDoctorPassword">Password:</label>
+            <input type="password" id="newDoctorPassword" required />
+          </div>
+          <button type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal for Edit Doctor -->
+    <div class="modal" id="editDoctorModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Dokter</h2>
+        <form id="editDoctorForm">
+          <input type="hidden" id="editDoctorId" />
+          <div class="form-group">
+            <label for="editDoctorUsername">Username:</label>
+            <input type="text" id="editDoctorUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="editDoctorEmail">Email:</label>
+            <input type="email" id="editDoctorEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="editDoctorPassword"
+              >Password (kosongkan jika tidak diubah):</label
+            >
+            <input type="password" id="editDoctorPassword" />
+          </div>
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================RESEPSIONIS============== -->
+
+    <!-- RESEPSIONIS -->
+    <section class="data_resepsionis" id="data_resepsionis">
+      <div class="title-data_r">
+        <a href="#">Data Resepsionis</a>
+      </div>
+
+      <form class="search-form">
+        <i data-feather="search" class="search"></i>
+        <input
+          type="text"
+          id="searchResepsionisInput"
+          placeholder="Cari data Resepsionis..."
+        />
+      </form>
+
+      <h3 class="total">Data Resepsionis</h3>
+
+      <div class="clipboard-cart">
+        <div class="content">
+          <table id="resepsionisTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Tanggal Daftar</th>
+                <th>Opsi</th>
+              </tr>
+            </thead>
+            <tbody id="resepsinoisTableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tambahresepsionis">
+        <a href="#" id="addResepsionisBtn"
+          ><i data-feather="user-plus"></i>Tambah Resepsionis</a
+        >
+      </div>
+    </section>
+
+    <!-- Modal for Add Resepsionis-->
+    <div class="modal" id="addResepsionisModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Tambah Resepsionis Baru</h2>
+        <form id="addResepsionisForm">
+          <div class="form-group">
+            <label for="newResepsionisUsername">Username:</label>
+            <input type="text" id="newResepsionisUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="newResepsionisEmail">Email:</label>
+            <input type="email" id="newResepsionisEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="newResepsionisPassword">Password:</label>
+            <input type="password" id="newResepsionisPassword" required />
+          </div>
+          <button type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal for Edit Resepsionis -->
+    <div class="modal" id="editResepsionisModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Resepsionis</h2>
+        <form id="editResepsionisForm">
+          <input type="hidden" id="editResepsionisId" />
+          <div class="form-group">
+            <label for="editResepsionisUsername">Username:</label>
+            <input type="text" id="editResepsionisUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="editResepsionisEmail">Email:</label>
+            <input type="email" id="editResepsionisEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="editResepsionisPassword"
+              >Password (kosongkan jika tidak diubah):</label
+            >
+            <input type="password" id="editResepsionisPassword" />
+          </div>
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+  <!-- ====================================== -->
+<!-- KONSULTASI -->
+<section class="data_konsultasi" id="data_konsultasi">
+  <div class="title-data_r">
+    <a href="#">Data Konsultasi</a>
+  </div>
+
+  <form class="search-form">
+    <i data-feather="search" class="search"></i>
+    <input
+      type="text"
+      id="searchKonsultasiInput"
+      placeholder="Cari data Konsultasi..."
+    />
+  </form>
+
+  <h3 class="total">Data Konsultasi</h3>
+
+  <div class="clipboard-cart" style=" width: 95%;
+  overflow-x:scroll; /* Membuat scroll horizontal muncul ketika diperlukan */
+  margin-top: 20px;
+  margin-left: 0rem;">
+    <div class="content">
+      <table id="KonsultasiTable" style="  width: 100%;
+      border-collapse: collapse;
+      margin-top: 0;
+      white-space: nowrap; /* Mencegah text wrapping */">
+        <thead>
+          <tr>
+            <th>Nama Pasien</th>
+            <th>Email</th>
+            <th>Telepon</th>
+            <th>Tanggal Konsultasi</th>
+            <th>Keluhan</th>
+            <th>Nama Dokter</th>
+            <th>Status</th>
+            <th>Tanggal Dibuat</th>
+            <th>Opsi</th>
+          </tr>
+        </thead>
+        <tbody id="konsultasiTableBody">
+          <!-- Data akan diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tambahkonsultasi">
+    <a href="#" id="addKonsultasiBtn"
+      ><i data-feather="user-plus"></i>Tambah Konsultasi</a
+    >
+  </div>
+</section>
+
+<!-- Modal for Add Konsultasi-->
+<div class="modal" id="addKonsultasiModal">
+  <div class="modal-content modal-scrollable" style="max-height: 80vh;
+  overflow-y: auto;">
+    <span class="close">&times;</span>
+    <h2>Tambah Konsultasi Baru</h2>
+    <form id="addKonsultasiForm">
+      <div class="form-group">
+        <label for="pasien_id">ID Pasien:</label>
+        <input type="text" id="pasien_id" required />
+      </div>
+      <div class="form-group">
+        <label for="nama_pasien">Nama Pasien:</label>
+        <input type="text" id="nama_pasien" required />
+      </div>
+      <div class="form-group">
+        <label for="email_pasien">Email:</label>
+        <input type="email" id="email_pasien" required />
+      </div>
+      <div class="form-group">
+        <label for="telepon_pasien">Telepon:</label>
+        <input type="text" id="telepon_pasien" required />
+      </div>
+      <div class="form-group">
+        <label for="tanggal_konsultasi">Tanggal Konsultasi:</label>
+        <input type="datetime-local" id="tanggal_konsultasi" required />
+      </div>
+      <div class="form-group">
+        <label for="keluhan">Keluhan:</label>
+        <textarea id="keluhan" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="dokter_id">ID Dokter:</label>
+        <input type="text" id="dokter_id" required />
+      </div>
+      <div class="form-group">
+        <label for="status">Status:</label>
+        <select id="status" required>
+          <option value="pending">Menunggu</option>
+          <option value="accepted">Diterima</option>
+          <option value="rejected">Ditolak</option>
+        </select>
+      </div>
+      <button type="submit">Simpan</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal for Edit Konsultasi -->
+<div class="modal" id="editKonsultasiModal">
+  <div class="modal-content modal-scrollable">
+    <span class="close">&times;</span>
+    <h2>Edit Konsultasi</h2>
+    <form id="editKonsultasiForm">
+      <input type="hidden" id="editKonsultasiId">
+      
+      <div class="form-group">
+        <label for="editNamaPasien">Nama Pasien:</label>
+        <input type="text" id="editNamaPasien" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="editEmailkonsultasi">Email:</label>
+        <input type="email" id="editEmailkonsultasi" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="editTelepon">Telepon:</label>
+        <input type="tel" id="editTelepon" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="editTanggalKonsultasi">Tanggal Konsultasi:</label>
+        <input type="datetime-local" id="editTanggalKonsultasi" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="editKeluhan">Keluhan:</label>
+        <textarea id="editKeluhan" required></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="editStatus">Status:</label>
+        <select id="editStatus" required>
+          <option value="Menunggu">Menunggu</option>
+          <option value="Diterima">Diterima</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Ditolak">Ditolak</option>
+        </select>
+      </div>
+      
+      <button type="submit">Update</button>
+    </form>
+  </div>
+</div>
+
+<!-- Jadwal Dokter -->
+<section class="data_jadwal_dokter" id="data_jadwal_dokter">
+  <div class="title-data_jadwal">
+    <a href="#">Jadwal Dokter</a>
+  </div>
+
+  <form class="search-form">
+    <i data-feather="search" class="search"></i>
+    <input
+      type="text"
+      id="searchJadwalInput"
+      placeholder="Cari jadwal dokter..."
+    />
+  </form>
+
+  <h3 class="total">Jadwal Dokter</h3>
+
+  <div class="clipboard-cart">
+    <div class="content">
+      <table id="jadwalTable">
+        <thead>
+          <tr>
+            <th>Nama Dokter</th>
+            <th>Tanggal</th>
+            <th>Jam Mulai</th>
+            <th>Jam Selesai</th>
+            <th>Kuota</th>
+            <th>Tersedia</th>
+            <th>Opsi</th>
+          </tr>
+        </thead>
+        <tbody id="jadwalTableBody">
+          <!-- Data akan diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Modal for Edit Jadwal -->
+<div class="modal" id="editJadwalModal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Edit Jadwal Dokter</h2>
+    <form id="editJadwalForm">
+      <input type="hidden" id="editJadwalId">
+      
+      <div class="form-group">
+        <label for="editNamaDokter">Nama Dokter:</label>
+        <input type="text" id="editNamaDokter" readonly>
+      </div>
+      
+      <div class="form-group">
+        <label for="editTanggal">Tanggal:</label>
+        <input type="date" id="editTanggal" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="editJamMulai">Jam Mulai:</label>
+        <input type="time" id="editJamMulai" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="editJamSelesai">Jam Selesai:</label>
+        <input type="time" id="editJamSelesai" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="editKuota">Kuota:</label>
+        <input type="number" id="editKuota" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="editTersedia">Tersedia:</label>
+        <input type="number" id="editTersedia" required>
+      </div>
+      
+      <button type="submit">Update</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  // Load semua data saat halaman dimuat
+  loadJadwalDokter();
+
+  // Modal elements
+  const addJadwalModal = document.getElementById("addJadwalModal");
+  const editJadwalModal = document.getElementById("editJadwalModal");
+  const closeButtons = document.querySelectorAll(".close");
+
+  // Button untuk membuka modal tambah jadwal
+  const addJadwalBtn = document.getElementById("addJadwalBtn");
+  if (addJadwalBtn) {
+    addJadwalBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      addJadwalModal.style.display = "block";
+      loadDokterOptions(); // Memuat dropdown dokter
+    });
+  }
+
+  // Tutup modal
+  closeButtons.forEach((button) => {
+    button.addEventListener("click", function () {
+      addJadwalModal.style.display = "none";
+      editJadwalModal.style.display = "none";
+    });
+  });
+
+  // Tutup modal ketika klik di luar
+  window.addEventListener("click", function (e) {
+    if (e.target === addJadwalModal) addJadwalModal.style.display = "none";
+    if (e.target === editJadwalModal) editJadwalModal.style.display = "none";
+  });
+
+  // ================= JADWAL DOKTER FUNCTIONS =================
+
+  // Fungsi untuk memuat data jadwal dokter
+  function loadJadwalDokter() {
+    fetch("http://localhost:3000/api/jadwal-dokter")
+      .then((response) => {
+        if (!response.ok) throw new Error("Gagal mengambil data jadwal dokter");
+        return response.json();
+      })
+      .then((data) => {
+        displayJadwalDokter(data);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        alert("Gagal memuat data jadwal dokter: " + error.message);
+      });
+  }
+
+  // Fungsi untuk menampilkan data jadwal dokter di tabel
+  function displayJadwalDokter(jadwalList) {
+    const tableBody = document.getElementById("jadwalTableBody");
+    tableBody.innerHTML = "";
+
+    if (!jadwalList || jadwalList.length === 0) {
+      tableBody.innerHTML = `<tr><td colspan="7" class="text-center">Tidak ada data jadwal dokter</td></tr>`;
+      return;
+    }
+
+    jadwalList.forEach((jadwal) => {
+      const row = document.createElement("tr");
+      
+      row.innerHTML = `
+        <td>${jadwal.nama_dokter || '-'}</td>
+        <td>${formatTanggal(jadwal.tanggal)}</td>
+        <td>${jadwal.jam_mulai || '-'}</td>
+        <td>${jadwal.jam_selesai || '-'}</td>
+        <td>${jadwal.kuota || 0}</td>
+        <td>${jadwal.tersedia || 0}</td>
+        <td class="action-buttons">
+          <button class="edit-btn" data-id="${jadwal.id}">Edit</button>
+        </td>
+      `;
+
+      tableBody.appendChild(row);
+    });
+
+    // Tambahkan event listener untuk tombol edit
+    document.querySelectorAll(".edit-btn").forEach((button) => {
+      button.addEventListener("click", function () {
+        const id = this.getAttribute("data-id");
+        editJadwal(id);
+      });
+    });
+
+    // Tambahkan event listener untuk tombol hapus
+    document.querySelectorAll(".delete-btn").forEach((button) => {
+      button.addEventListener("click", function () {
+        const id = this.getAttribute("data-id");
+        if (confirm("Apakah Anda yakin ingin menghapus jadwal ini?")) {
+          deleteJadwal(id);
+        }
+      });
+    });
+
+    feather.replace();
+  }
+
+  // Fungsi untuk memformat tanggal
+  function formatTanggal(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    });
+  }
+
+  // Fungsi untuk memuat dropdown dokter
+  function loadDokterOptions() {
+    fetch("http://localhost:3000/api/dokter")
+      .then((response) => response.json())
+      .then((doctors) => {
+        const select = document.getElementById("dokter_id");
+        select.innerHTML = '<option value="">Pilih Dokter</option>';
+        
+        doctors.forEach((doctor) => {
+          const option = document.createElement("option");
+          option.value = doctor.id;
+          option.textContent = doctor.nama || doctor.username;
+          select.appendChild(option);
+        });
+      })
+      .catch((error) => {
+        console.error("Gagal memuat data dokter:", error);
+      });
+  }
+
+  // Fungsi untuk mengedit jadwal dokter
+  function editJadwal(id) {
+    fetch(`http://localhost:3000/api/jadwal-dokter/${id}`)
+      .then(response => {
+        if (!response.ok) throw new Error("Gagal mengambil data jadwal");
+        return response.json();
+      })
+      .then(jadwal => {
+        // Isi form edit dengan data yang ada
+        document.getElementById("editJadwalId").value = jadwal.id;
+        document.getElementById("editNamaDokter").value = jadwal.nama_dokter || '-';
+        document.getElementById("editTanggal").value = jadwal.tanggal.split('T')[0];
+        document.getElementById("editJamMulai").value = jadwal.jam_mulai;
+        document.getElementById("editJamSelesai").value = jadwal.jam_selesai;
+        document.getElementById("editKuota").value = jadwal.kuota;
+        document.getElementById("editTersedia").value = jadwal.tersedia;
+        
+        // Tampilkan modal edit
+        editJadwalModal.style.display = "block";
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("Gagal memuat data jadwal: " + error.message);
+      });
+  }
+
+  // Handle form edit jadwal dokter
+  document.getElementById("editJadwalForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    
+    const id = document.getElementById("editJadwalId").value;
+    const tanggal = document.getElementById("editTanggal").value;
+    const jam_mulai = document.getElementById("editJamMulai").value;
+    const jam_selesai = document.getElementById("editJamSelesai").value;
+    const kuota = document.getElementById("editKuota").value;
+    const tersedia = document.getElementById("editTersedia").value;
+
+    // Validasi input
+    if (!tanggal || !jam_mulai || !jam_selesai || !kuota || !tersedia) {
+      alert("Semua field harus diisi!");
+      return;
+    }
+
+    const data = {
+      tanggal,
+      jam_mulai,
+      jam_selesai,
+      kuota,
+      tersedia
+    };
+
+    fetch(`http://localhost:3000/api/jadwal-dokter/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => {
+      if (!response.ok) {
+        return response.json().then(err => { throw err; });
+      }
+      return response.json();
+    })
+    .then(data => {
+      alert("Jadwal dokter berhasil diperbarui!");
+      editJadwalModal.style.display = "none";
+      loadJadwalDokter();
+    })
+    .catch(error => {
+      console.error("Error:", error);
+      alert("Gagal memperbarui jadwal: " + (error.error || error.message));
+    });
+  });
+
+  // Fungsi pencarian jadwal dokter
+  document.getElementById("searchJadwalInput").addEventListener("input", function () {
+    const searchTerm = this.value.trim();
+    
+    if (searchTerm.length > 0) {
+      fetch(`http://localhost:3000/api/jadwal-dokter/search?term=${encodeURIComponent(searchTerm)}`)
+        .then(response => {
+          if (!response.ok) throw new Error("Gagal melakukan pencarian");
+          return response.json();
+        })
+        .then(data => {
+          displayJadwalDokter(data);
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          // Fallback ke client-side search jika API error
+          clientSideSearch(searchTerm);
+        });
+    } else {
+      // Jika search kosong, muat ulang semua data
+      loadJadwalDokter();
+    }
+  });
+
+  // Fallback client-side search jika API tidak tersedia
+  function clientSideSearch(searchTerm) {
+    const rows = document.querySelectorAll("#jadwalTableBody tr");
+    const searchLower = searchTerm.toLowerCase();
+    
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(searchLower) ? "" : "none";
+    });
+  }
+
+  // ================= NAVIGASI =================
+
+  // Navigasi sidebar
+  document.querySelectorAll(".navbar-kebawah a").forEach((link) => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      const sectionId = this.getAttribute("data-section");
+
+      // Sembunyikan semua section
+      document.querySelectorAll("section").forEach((section) => {
+        section.style.display = "none";
+      });
+
+      // Tampilkan section yang dipilih
+      document.getElementById(sectionId).style.display = "block";
+    });
+  });
+
+  // Inisialisasi dengan menampilkan dashboard
+  document.getElementById("dashboard").style.display = "block";
+
+});
+</script>
+
+<script>
+  const txt = "Datang Admin!";
+  const speed = 100; // kecepatan ketik per huruf
+  let i = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const el = document.getElementById("typewriter");
+
+    if (!isDeleting && i <= txt.length) {
+      el.textContent = txt.substring(0, i++);
+    } else if (isDeleting && i >= 0) {
+      el.textContent = txt.substring(0, i--);
+    }
+
+    if (i > txt.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 1000); // jeda sebelum hapus
+    } else if (i < 0) {
+      isDeleting = false;
+      setTimeout(typeEffect, 1000); // jeda sebelum ketik ulang
+    } else {
+      setTimeout(typeEffect, speed);
+    }
+  }
+
+  typeEffect();
+</script>
+
+    <!-- Feather Icons -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        feather.replace();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokter</title>
+
+    <link rel="icon" href="../img/logo-dokter.jpg">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/style_admin.css" />
+    <script src="../js/script_dokter.js"></script>
+
+  </head>
+  <body>
+    <!-- Navbar Horizontal (Atas) -->
+    <nav class="navbar-horizontal">
+      <div class="navbar-title">
+        <a href="#">Klinik <span>Mariana</span></a>
+      </div>
+      <div class="navbar-right">
+        <a href="#" id="admin" class="admin-icon"
+          ><i data-feather="user-check"></i
+        ></a>
+      </div>
+    </nav>
+
+    <!-- Navbar Samping Kiri -->
+    <nav class="navbar-under">
+      <div class="navbar-logo">
+        <a href="#"><img src="../img/logo_admin.png" alt="Logo Admin" /></a>
+      </div>
+
+      <div class="navbar-kebawah">
+        <a href="#" data-section="dashboard">Dashboard</a>
+        <a href="#" data-section="data_pasien">Data Pasien</a>
+        <a href="#" data-section="data_konsultasi">Data Konsultasi</a>
+        <a href="#" data-section="rekam_medis">Rekam Medis</a>
+        <a href="#" data-section="log-out">Logout</a>
+      </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard">
+      <div class="title-dashboard">
+        <a href="#">Dashboard / Beranda</a>
+      </div>
+
+      <div class="hallo" style="left: 58rem;">
+        <h3>Selamat <span  id="typewriter">Datang Admin!</span></h3>
+      </div>
+
+      <div class="welcome">
+        <img src="../img/w.jpg" alt="W" class="huruf-w" />
+        <img src="../img/e-removebg-preview.png" alt="E" class="huruf-e" />
+        <img src="../img/L.jpg" alt="L" class="huruf-l" />
+        <img src="../img/C.jpg" alt="C" class="huruf-c" />
+        <img src="../img/O.jpg" alt="O" class="huruf-o" />
+        <img src="../img/M.jpg" alt="M" class="huruf-m" />
+        <img src="../img/e-removebg-preview.png" alt="E" class="huruf-ee" />
+      </div>
+
+      <div class="jmlh">
+        <div class="Jumlah-pasien" style="color: #fff">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Pasien</p>
+        </div>
+
+        <div class="jumlah-dokter">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Dokter</p>
+        </div>
+
+        <div class="jumlah-konsultasi">
+          <a href="#"><i data-feather="user"></i>0</a>
+          <p>Konsultasi</p>
+        </div>
+      </div>
+    </section>
+
+      <!-- ============== REKAM MEDIS =============-->
+
+<!-- Rekam Medis Section -->
+<section class="rekam_medis" id="rekam_medis">
+  <div class="title-data">
+    <a href="#">Rekam Medis</a>
+  </div>
+
+  <form class="search-form">
+    <i data-feather="search" class="search"></i>
+    <input type="text" id="searchRekamMedisInput" placeholder="Cari data rekam medis..." />
+  </form>
+
+  
+  <h3 class="total">Data Rekam Medis</h3>
+  
+  <div class="clipboard-cart" style=" width: 95%;
+  overflow-x:scroll; /* Membuat scroll horizontal muncul ketika diperlukan */
+  margin-left: 0rem;">
+    <div class="content">
+      <table id="rekamMedisTable" style="  width: 100%;
+      border-collapse: collapse;
+      margin-top: 0;
+      white-space: nowrap; /* Mencegah text wrapping */">>
+        <thead>
+          <tr>
+            <th>Nama Pasien</th>
+            <th>Nama Dokter</th>
+            <th>Diagnosa</th>
+            <th>Tindakan</th>
+            <th>Resep Obat</th>
+            <th>Biaya</th>
+            <th>Status Pembayaran</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="rekamMedisTableBody">
+          <!-- Data akan diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div class="tambahuser">
+      <a href="#"><i data-feather="plus"></i> Tambah Rekam Medis</a>
+    </div>
+  </div>
+</section>
+
+<!-- Add Rekam Medis Modal -->
+<div id="addRekamMedisModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Tambah Rekam Medis</h2>
+    <form id="addRekamMedisForm">
+      <div class="form-group">
+        <label for="addPasienId">ID Pasien</label>
+        <input type="number" id="addPasienId" required>
+      </div>
+      <div class="form-group">
+        <label for="addDokterId">ID Dokter</label>
+        <input type="number" id="addDokterId" required>
+      </div>
+      <div class="form-group">
+        <label for="addKonsultasiId">ID Konsultasi (opsional)</label>
+        <input type="number" id="addKonsultasiId">
+      </div>
+      <div class="form-group">
+        <label for="addDiagnosa">Diagnosa</label>
+        <textarea id="addDiagnosa" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="addTindakan">Tindakan</label>
+        <textarea id="addTindakan" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="addResepObat">Resep Obat (opsional)</label>
+        <textarea id="addResepObat"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="addBiaya">Biaya</label>
+        <input type="number" id="addBiaya" required>
+      </div>
+      <div class="form-group">
+        <label for="addStatusPembayaran">Status Pembayaran</label>
+        <select id="addStatusPembayaran">
+          <option value="belum lunas">Belum Lunas</option>
+          <option value="lunas">Lunas</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="addCatatan">Catatan Tambahan (opsional)</label>
+        <textarea id="addCatatan"></textarea>
+      </div>
+      <button type="submit">Simpan</button>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Rekam Medis Modal -->
+<div id="editRekamMedisModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Edit Rekam Medis</h2>
+    <form id="editRekamMedisForm">
+      <input type="hidden" id="editRekamMedisId">
+      <div class="form-group">
+        <label for="editDiagnosa">Diagnosa</label>
+        <textarea id="editDiagnosa" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editTindakan">Tindakan</label>
+        <textarea id="editTindakan" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editResepObat">Resep Obat (opsional)</label>
+        <textarea id="editResepObat"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editBiaya">Biaya</label>
+        <input type="number" id="editBiaya" required>
+      </div>
+      <div class="form-group">
+        <label for="editStatusPembayaran">Status Pembayaran</label>
+        <select id="editStatusPembayaran">
+          <option value="belum lunas">Belum Lunas</option>
+          <option value="lunas">Lunas</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editCatatan">Catatan Tambahan (opsional)</label>
+        <textarea id="editCatatan"></textarea>
+      </div>
+      <button type="submit">Simpan Perubahan</button>
+    </form>
+  </div>
+</div>
+
+    <!-- =============== PASIEN =====================-->
+     <!-- Data Pasien -->
+    <section class="data_pelanggan" id="data_pasien">
+      <div class="title-data">
+        <a href="#">Data Pasien</a>
+      </div>
+
+      <form class="search-form">
+        <i data-feather="search" class="search"></i>
+        <input type="text" id="searchInput" placeholder="Cari data pasien..." />
+      </form>
+
+      <h3 class="total">Data Pasien</h3>
+
+      <div class="clipboard-cart" >
+        <div class="content">
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Tanggal Daftar</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+    <!-- ====================================== -->
+<!-- KONSULTASI -->
+<section class="data_konsultasi" id="data_konsultasi">
+  <div class="title-data_r">
+    <a href="#">Data Konsultasi</a>
+  </div>
+
+  <form class="search-form">
+    <i data-feather="search" class="search"></i>
+    <input
+      type="text"
+      id="searchKonsultasiInput"
+      placeholder="Cari data Konsultasi..."
+    />
+  </form>
+
+  <h3 class="total">Data Konsultasi</h3>
+
+  <div class="clipboard-cart">
+    <div class="content">
+      <table id="KonsultasiTable">
+        <thead>
+          <tr>
+            <th>Nama Pasien</th>
+            <th>Email</th>
+            <th>Telepon</th>
+            <th>Tanggal Konsultasi</th>
+            <th>Keluhan</th>
+            <th>Nama Dokter</th>
+          </tr>
+        </thead>
+        <tbody id="konsultasiTableBody">
+          <!-- Data akan diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+           <!-- Feather Icons -->
+      <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            feather.replace();
+          });
+        </script>
+      </body>
+  </html>
